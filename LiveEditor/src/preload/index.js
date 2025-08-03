@@ -1,8 +1,17 @@
 import { contextBridge } from 'electron'
 import { electronAPI } from '@electron-toolkit/preload'
+import '../renderer/src/assets/main.css'
 
 // Custom APIs for renderer
 const api = {}
+
+self.MonacoEnvironment = {
+  getWorkerUrl: function (_moduleId, label) {
+    return `data:text/javascript;charset=utf-8,${encodeURIComponent(`
+      self.MonacoEnvironment = { baseUrl: '/' };
+      importScripts('node_modules/monaco-editor/min/vs/base/worker/workerMain.js');`)}`
+  }
+}
 
 // Use `contextBridge` APIs to expose Electron APIs to
 // renderer only if context isolation is enabled, otherwise
