@@ -6,7 +6,7 @@ import '../renderer/src/assets/main.css'
 const api = {}
 
 self.MonacoEnvironment = {
-  getWorkerUrl: function (_moduleId, label) {
+  getWorkerUrl: function () {
     return `data:text/javascript;charset=utf-8,${encodeURIComponent(`
       self.MonacoEnvironment = { baseUrl: '/' };
       importScripts('node_modules/monaco-editor/min/vs/base/worker/workerMain.js');`)}`
@@ -26,4 +26,4 @@ if (process.contextIsolated) {
 } else {
   window.electron = electronAPI
   window.api = api
-}
+};

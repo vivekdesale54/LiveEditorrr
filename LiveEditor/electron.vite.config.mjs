@@ -1,42 +1,27 @@
-// electron.vite.config.js
-import { defineConfig } from 'vite';
+// electron.vite.config.ts
+import { defineConfig } from 'electron-vite';
+import path from 'path';
 import react from '@vitejs/plugin-react';
-import monacoEditorPlugin from 'vite-plugin-monaco-editor'
-import path from 'path'
 
 export default defineConfig({
   main: {
-    // Electron main process config
     build: {
-      outDir: 'dist-electron',
       rollupOptions: {
-        input: 'electron/main/index.ts' // your main file path
-      }
-    }
-  },
-  preload: {
-    // Preload config (if you use it)
-    build: {
-      outDir: 'dist-electron/preload'
-    }
-  },
-  renderer: {
-    plugins: [
-      react(),
-      monacoEditorPlugin({
-        languageWorkers: ['editorWorkerService', 'typescript', 'javascript', 'json', 'html', 'css'],
-        customWorkers: [],
-        publicPath: 'vs'
-      })
-    ],
-    resolve: {
-      alias: {
-        '@': path.resolve(__dirname, 'src')
+        // 👇 Absolute path to your Electron main file
+        input: path.resolve(__dirname, 'src/main/index.ts'),
       },
     },
+  },
+  preload: {
     build: {
-      outDir: 'dist'
-    }
-  }
-})
-
+      rollupOptions: {
+        // 👇 Absolute path to your preload file (optional, but included)
+        input: path.resolve(__dirname, 'src/preload/index.js'),
+      },
+    },
+  },
+  renderer: {
+    root: path.resolve(__dirname, 'src/renderer'),
+    plugins: [react()],
+  },
+});
